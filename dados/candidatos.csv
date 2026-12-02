@@ -1,0 +1,18 @@
+# cargo;numero;nome;vice
+# cargo: PROPORCIONAL (vereador, 5 dígitos) ou MAJORITARIO (prefeito, 2 dígitos)
+# O número sempre começa com o número do partido. Todos os nomes são inventados.
+MAJORITARIO;91;Ana Bytes;Caio Pixel
+MAJORITARIO;92;Bruno Maré;Lia Concha
+MAJORITARIO;93;Carla Gol;Téo Raquete
+MAJORITARIO;94;Duda Batuque;Rui Pandeiro
+MAJORITARIO;95;Elisa Dendê;Nino Cocada
+PROPORCIONAL;91001;Gabi Código
+PROPORCIONAL;91002;Leo Algoritmo
+PROPORCIONAL;92001;Marina Onda
+PROPORCIONAL;92002;Pedro Farol
+PROPORCIONAL;93001;Rafa Drible
+PROPORCIONAL;93002;Sofia Medalha
+PROPORCIONAL;94001;Tati Tambor
+PROPORCIONAL;94002;Vini Violão
+PROPORCIONAL;95001;Zeca Moqueca
+PROPORCIONAL;95002;Iara Acarajé

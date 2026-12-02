@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Não caia nessa - Urna Cidadã</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1b1f; background: #ddd; }
+  .pagina {
+    width: 210mm; height: 297mm; padding: 18mm 16mm; margin: 0 auto 10mm;
+    background: #fffdf7; position: relative; overflow: hidden; page-break-after: always;
+  }
+  .pagina:last-child { page-break-after: auto; }
+  @media print { body { background: none; } .pagina { margin: 0; } }
+
+  h1, h2, h3 { font-family: "Arial Black", "Segoe UI Black", Arial, sans-serif; line-height: 1.05; }
+  h2 { font-size: 30px; margin-bottom: 10px; }
+  h3 { font-size: 19px; margin-bottom: 6px; }
+  p, li { font-size: 15.5px; line-height: 1.5; }
+  .rodape { position: absolute; bottom: 10mm; left: 16mm; right: 16mm; font-size: 11px; color: #777;
+            display: flex; justify-content: space-between; }
+
+  /* capa */
+  .capa { background: #1d2bd8; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .capa .selo { display: inline-block; background: #ffd23f; color: #1b1b1f; font-weight: 700; font-size: 14px;
+                padding: 6px 12px; border-radius: 4px; transform: rotate(-2deg); align-self: flex-start; margin-bottom: 26px; }
+  .capa h1 { font-size: 86px; letter-spacing: -2px; }
+  .capa h1 span { color: #ffd23f; }
+  .capa .sub { font-size: 23px; margin-top: 22px; max-width: 150mm; line-height: 1.35; }
+  .capa .celular { position: absolute; right: 16mm; bottom: 34mm; width: 64mm; background: #fff; color: #1b1b1f;
+                   border-radius: 14px; padding: 14px; transform: rotate(4deg); box-shadow: 8px 8px 0 #0d1680; }
+  .capa .msg { background: #dcf8c6; border-radius: 8px; padding: 10px; font-size: 13px; line-height: 1.4; }
+  .capa .msg b { color: #c0161b; }
+  .capa .encaminhada { font-size: 11px; color: #777; font-style: italic; margin-bottom: 4px; }
+  .capa .carimbo { position: absolute; right: 8px; top: 34px; border: 3px solid #c0161b; color: #c0161b;
+                   font-family: "Arial Black", Arial, sans-serif; font-size: 22px; padding: 2px 8px;
+                   transform: rotate(-14deg); background: rgba(255,255,255,.85); }
+  .capa .rodape { color: #b8bff7; }
+
+  /* blocos */
+  .faixa { background: #ffd23f; padding: 4px 10px; display: inline-block; font-weight: 700; font-size: 13px;
+           letter-spacing: 1px; margin-bottom: 12px; }
+  .caixa { border: 3px solid #1b1b1f; border-radius: 10px; padding: 14px 16px; margin: 14px 0; background: #fff; }
+  .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .azul { background: #e8eaff; }
+  .amarela { background: #fff4c7; }
+
+  .passos { counter-reset: n; list-style: none; margin-top: 8px; }
+  .passos li { counter-increment: n; position: relative; padding: 10px 0 10px 58px; border-bottom: 2px dashed #ccc; }
+  .passos li:last-child { border-bottom: none; }
+  .passos li::before { content: counter(n); position: absolute; left: 0; top: 8px; width: 42px; height: 42px;
+                       border-radius: 50%; background: #1d2bd8; color: #fff; font-family: "Arial Black", Arial, sans-serif;
+                       font-size: 22px; display: flex; align-items: center; justify-content: center; }
+  .passos b { font-size: 17px; }
+
+  .sinais { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 6px; }
+  .sinais li { padding-left: 22px; position: relative; font-size: 14.5px; }
+  .sinais li::before { content: "👀"; position: absolute; left: 0; }
+
+  .boato { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid #1b1b1f; border-radius: 10px;
+           overflow: hidden; margin-bottom: 12px; }
+  .boato div { padding: 12px 14px; font-size: 14.5px; line-height: 1.45; }
+  .boato .falso { background: #ffe1e1; }
+  .boato .real { background: #ddf5e3; }
+  .boato .tag { display: block; font-family: "Arial Black", Arial, sans-serif; font-size: 12px; margin-bottom: 4px; }
+  .falso .tag { color: #c0161b; }
+  .real .tag { color: #1a7f37; }
+
+  .checagem { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .checagem span { border: 2px solid #1b1b1f; border-radius: 30px; padding: 4px 12px; font-weight: 600; font-size: 14px; background: #fff; }
+</style>
+</head>
+<body>
+
+<!-- 1. CAPA -->
+<section class="pagina capa">
+  <span class="selo">ELEIÇÕES 2026 · GUIA RÁPIDO</span>
+  <h1>NÃO CAIA<br><span>NESSA!</span></h1>
+  <p class="sub">Como reconhecer fake news e vídeos feitos por inteligência artificial antes de compartilhar.</p>
+
+  <div class="celular">
+    <div class="encaminhada">↪ Encaminhada com frequência</div>
+    <div class="msg"><b>URGENTE!!!</b> Vazou áudio do candidato confessando tudo 😱😱 Compartilhe antes que apaguem!!! Mande para 10 grupos</div>
+    <div class="carimbo">FAKE</div>
+  </div>
+
+  <div class="rodape"><span>Projeto de extensão Urna Cidadã · UNIJORGE · Ciência da Computação</span><span>1</span></div>
+</section>
+
+<!-- 2. O QUE É -->
+<section class="pagina">
+  <span class="faixa">PRIMEIRO, O BÁSICO</span>
+  <h2>O que é fake news?</h2>
+  <p>É uma informação falsa feita para parecer notícia de verdade. Às vezes é tudo inventado. Outras vezes é uma notícia real tirada do contexto, uma foto antiga com legenda nova ou um print editado. Quem cria quase sempre quer alguma coisa: atacar alguém, ganhar curtidas ou dinheiro, ou fazer você desconfiar de tudo.</p>
+
+  <div class="caixa azul">
+    <h3>E deepfake?</h3>
+    <p>É vídeo, áudio ou imagem criado ou alterado por inteligência artificial para mostrar uma pessoa real fazendo ou falando algo que ela nunca fez. Hoje qualquer pessoa com um aplicativo consegue copiar a voz de alguém com poucos segundos de gravação.</p>
+  </div>
+
+  <h3 style="margin-top:20px">Por que a gente cai?</h3>
+  <div class="dupla">
+    <div class="caixa amarela"><p><b>Mexe com a emoção.</b> Mensagem que dá raiva, medo ou vontade de rir faz a gente compartilhar sem pensar. É de propósito.</p></div>
+    <div class="caixa amarela"><p><b>Chega por quem a gente confia.</b> Se veio da tia, do amigo ou do grupo da sala, parece verdade. Mas eles também podem ter sido enganados.</p></div>
+    <div class="caixa amarela"><p><b>Confirma o que a gente já pensa.</b> Quando a notícia combina com a nossa opinião, a gente nem procura saber se é real.</p></div>
+    <div class="caixa amarela"><p><b>É rápida demais.</b> Um boato chega a milhares de pessoas em minutos. O desmentido quase nunca chega no mesmo lugar.</p></div>
+  </div>
+
+  <div class="rodape"><span>Urna Cidadã · guia contra desinformação</span><span>2</span></div>
+</section>
+
+<!-- 3. COMO CHECAR -->
+<section class="pagina">
+  <span class="faixa">ANTES DE APERTAR "ENCAMINHAR"</span>
+  <h2>Faça o teste dos 5 passos</h2>
+  <ol class="passos">
+    <li><b>Respira.</b><br>Sentiu raiva ou susto na hora? Desconfie. Fake news é feita para dar esse susto.</li>
+    <li><b>Quem disse isso?</b><br>Procure a fonte. "Um amigo que trabalha lá" ou "a imprensa não quer mostrar" não é fonte.</li>
+    <li><b>Mais alguém está falando disso?</b><br>Se fosse verdade e grave assim, estaria em vários jornais. Pesquise o assunto no Google.</li>
+    <li><b>Quando aconteceu?</b><br>Confira a data. Muita mentira é notícia velha voltando como se fosse de hoje.</li>
+    <li><b>Desconfie do "compartilhe urgente".</b><br>Pedido para mandar para todo mundo antes que apaguem é sinal clássico de boato.</li>
+  </ol>
+
+  <div class="caixa azul">
+    <h3>Sinais de que um vídeo ou áudio pode ser deepfake</h3>
+    <ul class="sinais">
+      <li>A boca não acompanha direito a fala</li>
+      <li>Piscar estranho ou olhar parado</li>
+      <li>Borda do rosto borrada ou "tremendo"</li>
+      <li>Mãos e dedos esquisitos na imagem</li>
+      <li>Voz meio robótica, sem respiração</li>
+      <li>Luz do rosto diferente do resto</li>
+      <li>Áudio "vazado" sem dizer onde nem quando</li>
+      <li>A pessoa fala algo que não combina com ela</li>
+    </ul>
+    <p style="margin-top:10px;font-size:14px"><b>Atenção:</b> a IA está cada vez melhor e nem sempre deixa esses sinais. Por isso o mais seguro continua sendo checar a fonte (passos 2 e 3).</p>
+  </div>
+
+  <div class="rodape"><span>Urna Cidadã · guia contra desinformação</span><span>3</span></div>
+</section>
+
+<!-- 4. BOATOS SOBRE A URNA -->
+<section class="pagina">
+  <span class="faixa">VOCÊ JÁ OUVIU ALGUM DESSES?</span>
+  <h2>Boatos sobre a urna</h2>
+
+  <div class="boato">
+    <div class="falso"><span class="tag">✗ BOATO</span>"A urna fica ligada na internet e pode ser invadida de longe."</div>
+    <div class="real"><span class="tag">✓ NA REAL</span>A urna eletrônica não se conecta à internet nem a nenhuma rede. Ela funciona isolada.</div>
+  </div>
+  <div class="boato">
+    <div class="falso"><span class="tag">✗ BOATO</span>"Voto em branco vai para quem está ganhando."</div>
+    <div class="real"><span class="tag">✓ NA REAL</span>O voto em branco não vai para ninguém. Ele não entra na conta dos votos válidos.</div>
+  </div>
+  <div class="boato">
+    <div class="falso"><span class="tag">✗ BOATO</span>"Se mais da metade votar nulo, a eleição é cancelada."</div>
+    <div class="real"><span class="tag">✓ NA REAL</span>Voto nulo não cancela eleição. Ele só não é contado. Ganha quem tiver mais votos válidos.</div>
+  </div>
+  <div class="boato">
+    <div class="falso"><span class="tag">✗ BOATO</span>"Dá para descobrir em quem você votou."</div>
+    <div class="real"><span class="tag">✓ NA REAL</span>O voto é secreto. A urna não liga o voto ao eleitor. Na urna que a gente fez nesta oficina também é assim: o voto não guarda nada sobre quem votou.</div>
+  </div>
+
+  <div class="caixa amarela">
+    <h3>Onde checar</h3>
+    <p>Antes de compartilhar, procure o assunto em sites de checagem:</p>
+    <div class="checagem">
+      <span>Fato ou Boato (Justiça Eleitoral)</span><span>Lupa</span><span>Aos Fatos</span><span>g1 Fato ou Fake</span><span>Estadão Verifica</span>
+    </div>
+    <p style="margin-top:12px">Recebeu mentira? Não repasse. Se for alguém próximo, avise com calma, mandando o link da checagem.</p>
+  </div>
+
+  <div class="rodape"><span>Urna Cidadã · Projeto de extensão UNIJORGE · Ciência da Computação · 2026</span><span>4</span></div>
+</section>
+
+</body>
+</html>

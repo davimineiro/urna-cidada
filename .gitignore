@@ -1,0 +1,4 @@
+out/
+config.properties
+dados/votos-*.csv
+dados/pendentes-*.csv
