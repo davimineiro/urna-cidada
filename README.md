@@ -8,6 +8,22 @@ votem e, depois, conversar sobre desinformação nas eleições.
 Os partidos e candidatos são todos inventados. Nenhum tem relação com partido ou
 político real.
 
+## Entregas do projeto de extensão
+
+Os documentos dos desafios estão na pasta [entregas](entregas):
+
+| Entrega | PDF | Word |
+|---|---|---|
+| Desafio 1, Cronograma | [Desafio1-Cronograma.pdf](entregas/Desafio1-Cronograma.pdf) | [docx](entregas/Desafio1-Cronograma.docx) |
+| Desafio 2, Correlação com os ODS | [Desafio2-ODS.pdf](entregas/Desafio2-ODS.pdf) | [docx](entregas/Desafio2-ODS.docx) |
+| Desafio 3, Relatório Final | [Desafio3-Relatorio-Final.pdf](entregas/Desafio3-Relatorio-Final.pdf) | [docx](entregas/Desafio3-Relatorio-Final.docx) |
+| Cartilha "Não caia nessa!" | [Cartilha-Nao-Caia-Nessa.pdf](entregas/Cartilha-Nao-Caia-Nessa.pdf) | |
+| Questionário da oficina | [Questionario-Oficina.pdf](entregas/Questionario-Oficina.pdf) | |
+| Slides da apresentação | [Slides-Apresentacao.pdf](entregas/Slides-Apresentacao.pdf) | |
+
+O código-fonte, os testes e a modelagem estão neste mesmo repositório (pastas
+`src`, `test` e `docs`).
+
 ## O que a urna faz
 
 - Votação em dois cargos, na mesma ordem da urna de verdade: primeiro o cargo
