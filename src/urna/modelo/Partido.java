@@ -6,17 +6,14 @@ package urna.modelo;
  */
 public class Partido {
 
+
     private final String numero;
     private final String sigla;
     private final String nome;
 
     public Partido(String numero, String sigla, String nome) {
-        if (numero == null || !numero.matches("\\d{2}")) {
-            throw new IllegalArgumentException("Número de partido inválido: " + numero);
-        }
-        if (sigla == null || sigla.isBlank() || nome == null || nome.isBlank()) {
-            throw new IllegalArgumentException("Partido " + numero + " sem sigla ou nome");
-        }
+        if (numero == null || !numero.matches("\\d{2}")) throw new IllegalArgumentException("Número de partido inválido: " + numero);
+        if (sigla == null || sigla.isBlank() || nome == null || nome.isBlank()) throw new IllegalArgumentException("Partido " + numero + " sem sigla ou nome");
         this.numero = numero;
         this.sigla = sigla.trim();
         this.nome = nome.trim();

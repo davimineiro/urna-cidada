@@ -9,7 +9,6 @@ import urna.modelo.Candidato;
 
 /** Voto no número de um candidato que existe. */
 public class VotoNominal extends Voto {
-
     public VotoNominal(String cargo, String numero) {
         super(cargo, numero);
     }

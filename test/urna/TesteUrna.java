@@ -25,6 +25,7 @@ import urna.voto.Voto;
  */
 public class TesteUrna {
 
+
     private static int passou;
     private static int falhou;
 
@@ -32,7 +33,7 @@ public class TesteUrna {
     private static final Cargo PREFEITO = new CargoMajoritario("Prefeito");
 
     public static void main(String[] args) throws Exception {
-        Eleicao e = new Eleicao("teste", List.of(VEREADOR, PREFEITO));
+        var e = new Eleicao("teste", List.of(VEREADOR, PREFEITO));
         CarregadorDados.carregar(e, Path.of("dados", "partidos.csv"), Path.of("dados", "candidatos.csv"));
 
         // regras de voto
@@ -71,7 +72,7 @@ public class TesteUrna {
         votos.add(e.montarVoto(PREFEITO, "92"));
         votos.add(e.montarVoto(PREFEITO, "00"));      // nulo
 
-        Apuracao ap = new Apuracao(e, votos);
+        var ap = new Apuracao(e, votos);
         ResultadoCargo ver = ap.getResultado(VEREADOR);
         ResultadoCargo pre = ap.getResultado(PREFEITO);
         verificar("Gabi Código tem 2 votos", ver.getVotosCandidato("91001") == 2);
@@ -113,9 +114,7 @@ public class TesteUrna {
 
         System.out.println();
         System.out.println(passou + " testes passaram, " + falhou + " falharam.");
-        if (falhou > 0) {
-            System.exit(1);
-        }
+        if (falhou > 0) System.exit(1);
     }
 
     private static boolean tipoENumero(Voto v, TipoVoto tipo, String numero) {

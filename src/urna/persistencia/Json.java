@@ -12,7 +12,6 @@ import java.util.Map;
  * Objetos viram Map, listas viram List, números viram Double.
  */
 public final class Json {
-
     private final String texto;
     private int pos;
 
@@ -21,19 +20,17 @@ public final class Json {
     }
 
     public static Object ler(String texto) {
-        Json leitor = new Json(texto);
+        var leitor = new Json(texto);
         leitor.pularEspacos();
         Object valor = leitor.lerValor();
         leitor.pularEspacos();
-        if (leitor.pos != texto.length()) {
-            throw leitor.erro("sobrou texto depois do JSON");
-        }
+        if (leitor.pos != texto.length()) throw leitor.erro("sobrou texto depois do JSON");
         return valor;
     }
 
     /** Coloca aspas e escapa o texto para usar dentro de um JSON. */
     public static String texto(String valor) {
-        StringBuilder sb = new StringBuilder("\"");
+        var sb = new StringBuilder("\"");
         for (char c : valor.toCharArray()) {
             switch (c) {
                 case '"': sb.append("\\\""); break;
@@ -53,9 +50,7 @@ public final class Json {
     }
 
     private Object lerValor() {
-        if (pos >= texto.length()) {
-            throw erro("JSON terminou antes do esperado");
-        }
+        if (pos >= texto.length()) throw erro("JSON terminou antes do esperado");
         char c = texto.charAt(pos);
         switch (c) {
             case '{': return lerObjeto();
@@ -119,9 +114,7 @@ public final class Json {
         StringBuilder sb = new StringBuilder();
         while (pos < texto.length()) {
             char c = texto.charAt(pos++);
-            if (c == '"') {
-                return sb.toString();
-            }
+            if (c == '"') return sb.toString();
             if (c != '\\') {
                 sb.append(c);
                 continue;
@@ -148,23 +141,17 @@ public final class Json {
         while (pos < texto.length() && "+-0123456789.eE".indexOf(texto.charAt(pos)) >= 0) {
             pos++;
         }
-        if (inicio == pos) {
-            throw erro("caractere inesperado '" + texto.charAt(pos) + "'");
-        }
+        if (inicio == pos) throw erro("caractere inesperado '" + texto.charAt(pos) + "'");
         return Double.parseDouble(texto.substring(inicio, pos));
     }
 
     private void esperar(String palavra) {
-        if (!texto.startsWith(palavra, pos)) {
-            throw erro("esperava " + palavra);
-        }
+        if (!texto.startsWith(palavra, pos)) throw erro("esperava " + palavra);
         pos += palavra.length();
     }
 
     private void consumir(char c) {
-        if (olhar() != c) {
-            throw erro("esperava '" + c + "'");
-        }
+        if (olhar() != c) throw erro("esperava '" + c + "'");
         pos++;
     }
 

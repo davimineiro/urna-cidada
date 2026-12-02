@@ -17,11 +17,12 @@ import urna.voto.Voto;
  */
 public class RepositorioSincronizado implements RepositorioVotos {
 
+
     private final RepositorioArquivo local;
     private final RepositorioArquivo pendentes;
     private final RepositorioVotos nuvem;
     private final ExecutorService envio = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "envio-firebase");
+        var t = new Thread(r, "envio-firebase");
         t.setDaemon(true);
         return t;
     });

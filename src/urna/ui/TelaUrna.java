@@ -29,7 +29,6 @@ import urna.voto.Voto;
  * e no fim grava os votos do eleitor juntos e libera a urna para o próximo.
  */
 public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
-
     private static final int ESPERA_PROXIMO_ELEITOR_MS = 4000;
 
     private final Eleicao eleicao;
@@ -50,7 +49,7 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
         this.repositorio = repositorio;
         this.senhaMesario = senhaMesario;
 
-        JPanel corpo = new JPanel(new BorderLayout(18, 0));
+        var corpo = new JPanel(new BorderLayout(18, 0));
         corpo.setBackground(new Color(0xC9C6BC));
         corpo.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
         corpo.add(tela, BorderLayout.CENTER);
@@ -71,9 +70,7 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
 
     @Override
     public void numero(int digito) {
-        if (fim || votoEmBranco != null || digitos.length() >= cargoAtual().getQuantidadeDigitos()) {
-            return;
-        }
+        if (fim || votoEmBranco != null || digitos.length() >= cargoAtual().getQuantidadeDigitos()) return;
         digitos += digito;
         som.tecla();
         atualizarTela();
@@ -81,9 +78,7 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
 
     @Override
     public void branco() {
-        if (fim) {
-            return;
-        }
+        if (fim) return;
         if (!digitos.isEmpty()) {
             // igual à urna real: para votar em branco, primeiro tem que apagar o que digitou
             som.erro();
@@ -96,9 +91,7 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
 
     @Override
     public void corrige() {
-        if (fim) {
-            return;
-        }
+        if (fim) return;
         digitos = "";
         votoEmBranco = null;
         som.tecla();
@@ -107,9 +100,7 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
 
     @Override
     public void confirma() {
-        if (fim) {
-            return;
-        }
+        if (fim) return;
         Voto voto = votoEmBranco != null ? votoEmBranco : eleicao.montarVoto(cargoAtual(), digitos);
         if (voto == null) {
             som.erro();
@@ -139,7 +130,7 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
         tela.mostrarFim(aviso);
         som.fim();
 
-        Timer proximo = new Timer(ESPERA_PROXIMO_ELEITOR_MS, e -> novoEleitor());
+        var proximo = new Timer(ESPERA_PROXIMO_ELEITOR_MS, e -> novoEleitor());
         proximo.setRepeats(false);
         proximo.start();
     }
@@ -166,17 +157,13 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
             linhas.addAll(previa.getLinhasTela(eleicao));
             candidato = previa.getCandidato(eleicao);
             grande = previa.getTipo() == TipoVoto.BRANCO || previa.getTipo() == TipoVoto.NULO;
-            if (previa.getTipo() == TipoVoto.LEGENDA) {
-                linhas.add(0, "NÚMERO ERRADO");
-            }
+            if (previa.getTipo() == TipoVoto.LEGENDA) linhas.add(0, "NÚMERO ERRADO");
         } else if (cargo.aceitaVotoDeLegenda() && digitos.length() >= 2) {
             // a urna mostra o partido assim que os dois primeiros dígitos são digitados
             Partido partido = eleicao.buscarPartido(digitos.substring(0, 2));
             if (partido != null) {
                 linhas.add("Partido: " + partido);
-                if (digitos.length() == 2) {
-                    linhas.add("Confirme agora para votar só na legenda");
-                }
+                if (digitos.length() == 2) linhas.add("Confirme agora para votar só na legenda");
             }
         }
 
@@ -187,15 +174,11 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
 
     @Override
     public void abrirMesario() {
-        if (fim) {
-            return;
-        }
+        if (fim) return;
         JPasswordField campo = new JPasswordField(10);
         int ok = JOptionPane.showConfirmDialog(this, campo, "Senha do mesário",
                 JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (ok != JOptionPane.OK_OPTION) {
-            return;
-        }
+        if (ok != JOptionPane.OK_OPTION) return;
         if (!senhaMesario.equals(new String(campo.getPassword()))) {
             JOptionPane.showMessageDialog(this, "Senha errada.", "Mesário", JOptionPane.WARNING_MESSAGE);
             return;
@@ -206,9 +189,7 @@ public class TelaUrna extends JFrame implements PainelTeclado.Ouvinte {
     /** Permite votar pelo teclado: números, Enter (confirma), Backspace (corrige) e B (branco). */
     private void configurarTecladoDoComputador() {
         KeyEventDispatcher dispatcher = e -> {
-            if (e.getID() != KeyEvent.KEY_PRESSED || !isActive()) {
-                return false;
-            }
+            if (e.getID() != KeyEvent.KEY_PRESSED || !isActive()) return false;
             int codigo = e.getKeyCode();
             if (codigo >= KeyEvent.VK_0 && codigo <= KeyEvent.VK_9) {
                 numero(codigo - KeyEvent.VK_0);

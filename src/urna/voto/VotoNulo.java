@@ -9,6 +9,7 @@ import urna.eleicao.ResultadoCargo;
 /** Número que não pertence a nenhum candidato nem partido. */
 public class VotoNulo extends Voto {
 
+
     public VotoNulo(String cargo, String numeroDigitado) {
         super(cargo, numeroDigitado);
     }

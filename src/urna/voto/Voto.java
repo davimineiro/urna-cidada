@@ -15,7 +15,6 @@ import urna.modelo.Candidato;
  * O id é pra nao duplicar quando reenvia pro Firebase depois de cair a net.
  */
 public abstract class Voto {
-
     private final String id;
     private final String cargo;
     private final String numero;

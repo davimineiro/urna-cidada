@@ -24,6 +24,7 @@ import urna.voto.Voto;
 /** Janela do mesário com o boletim de urna. */
 public class TelaApuracao extends JDialog {
 
+
     private final Eleicao eleicao;
     private final RepositorioVotos repositorio;
     private final JTextArea boletim = new JTextArea();
@@ -40,11 +41,11 @@ public class TelaApuracao extends JDialog {
         boletim.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
         add(new JScrollPane(boletim), BorderLayout.CENTER);
 
-        JButton fechar = new JButton("Fechar");
+        var fechar = new JButton("Fechar");
         atualizar.addActionListener(e -> carregar());
         fechar.addActionListener(e -> dispose());
 
-        JPanel botoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        var botoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         botoes.add(atualizar);
         botoes.add(fechar);
 

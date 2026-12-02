@@ -14,6 +14,7 @@ import urna.modelo.Partido;
  */
 public class VotoLegenda extends Voto {
 
+
     public VotoLegenda(String cargo, String numeroPartido) {
         super(cargo, numeroPartido);
     }

@@ -19,7 +19,6 @@ import javax.swing.SwingConstants;
 
 /** Teclado numérico da urna com as teclas BRANCO, CORRIGE e CONFIRMA. */
 public class PainelTeclado extends JPanel {
-
     /** Quem usa o teclado (a TelaUrna) recebe os cliques por aqui. */
     public interface Ouvinte {
         void numero(int digito);
@@ -41,13 +40,13 @@ public class PainelTeclado extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(22, 22, 14, 22));
         setPreferredSize(new Dimension(320, 470));
 
-        JLabel titulo = new JLabel("<html><center>URNA CIDADÃ<br><small>simulação educativa</small></center></html>",
+        var titulo = new JLabel("<html><center>URNA CIDADÃ<br><small>simulação educativa</small></center></html>",
                 SwingConstants.CENTER);
         titulo.setForeground(Color.WHITE);
         titulo.setFont(new Font("SansSerif", Font.BOLD, 18));
         add(titulo, BorderLayout.NORTH);
 
-        JPanel numeros = new JPanel(new GridLayout(4, 3, 10, 10));
+        var numeros = new JPanel(new GridLayout(4, 3, 10, 10));
         numeros.setOpaque(false);
         int[] ordem = {1, 2, 3, 4, 5, 6, 7, 8, 9, -1, 0, -1};
         for (int n : ordem) {
@@ -56,21 +55,21 @@ public class PainelTeclado extends JPanel {
                 vazio.setOpaque(false);
                 numeros.add(vazio);
             } else {
-                Tecla t = new Tecla(String.valueOf(n), new Color(0x111111), Color.WHITE, 26);
+                var t = new Tecla(String.valueOf(n), new Color(0x111111), Color.WHITE, 26);
                 t.addActionListener(e -> ouvinte.numero(n));
                 numeros.add(t);
             }
         }
         add(numeros, BorderLayout.CENTER);
 
-        JPanel baixo = new JPanel(new BorderLayout(0, 8));
+        var baixo = new JPanel(new BorderLayout(0, 8));
         baixo.setOpaque(false);
 
         JPanel especiais = new JPanel(new GridLayout(1, 3, 8, 0));
         especiais.setOpaque(false);
         especiais.setPreferredSize(new Dimension(276, 56));
-        Tecla branco = new Tecla("BRANCO", Color.WHITE, new Color(0x111111), 13);
-        Tecla corrige = new Tecla("CORRIGE", new Color(0xF0802A), new Color(0x111111), 13);
+        var branco = new Tecla("BRANCO", Color.WHITE, new Color(0x111111), 13);
+        var corrige = new Tecla("CORRIGE", new Color(0xF0802A), new Color(0x111111), 13);
         Tecla confirma = new Tecla("CONFIRMA", new Color(0x2E9E4F), new Color(0x111111), 13);
         branco.addActionListener(e -> ouvinte.branco());
         corrige.addActionListener(e -> ouvinte.corrige());
@@ -80,7 +79,7 @@ public class PainelTeclado extends JPanel {
         especiais.add(confirma);
         baixo.add(especiais, BorderLayout.CENTER);
 
-        JButton mesario = new JButton("Mesário");
+        var mesario = new JButton("Mesário");
         mesario.setFocusable(false);
         mesario.setFont(new Font("SansSerif", Font.PLAIN, 11));
         mesario.setForeground(new Color(0xAAAAAA));

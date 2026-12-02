@@ -7,7 +7,6 @@ import urna.eleicao.Eleicao;
 import urna.eleicao.ResultadoCargo;
 
 public class VotoBranco extends Voto {
-
     public VotoBranco(String cargo) {
         super(cargo, "");
     }

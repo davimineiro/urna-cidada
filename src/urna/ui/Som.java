@@ -12,11 +12,10 @@ import javax.sound.sampled.SourceDataLine;
  * Se o PC nao tiver saida de audio so não toca.
  */
 public class Som {
-
     private static final float TAXA = 22050f;
 
     private final ExecutorService fila = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "som-urna");
+        var t = new Thread(r, "som-urna");
         t.setDaemon(true);
         return t;
     });
@@ -42,7 +41,7 @@ public class Som {
     /** Cada nota é {frequência em Hz, duração em ms}. Frequência 0 é silêncio. */
     private void tocar(int[][] notas) {
         fila.submit(() -> {
-            AudioFormat formato = new AudioFormat(TAXA, 8, 1, true, false);
+            var formato = new AudioFormat(TAXA, 8, 1, true, false);
             try (SourceDataLine linha = AudioSystem.getSourceDataLine(formato)) {
                 linha.open(formato);
                 linha.start();
@@ -62,9 +61,7 @@ public class Som {
 
     private static byte[] gerar(int frequencia, int ms) {
         byte[] buffer = new byte[amostras(ms)];
-        if (frequencia == 0) {
-            return buffer;
-        }
+        if (frequencia == 0) return buffer;
         for (int i = 0; i < buffer.length; i++) {
             double angulo = 2 * Math.PI * frequencia * i / TAXA;
             buffer[i] = (byte) (Math.sin(angulo) * 50);

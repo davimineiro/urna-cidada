@@ -23,7 +23,6 @@ import urna.voto.Voto;
  * Cada oficina usa uma sessão diferente, então uma votação não mistura com a outra.
  */
 public class RepositorioFirebase implements RepositorioVotos {
-
     private static final String API = "https://firestore.googleapis.com/v1/projects/";
 
     private final String projectId;
@@ -57,9 +56,7 @@ public class RepositorioFirebase implements RepositorioVotos {
             if (resp.statusCode() == 409) {
                 continue; // já estava salvo
             }
-            if (resp.statusCode() != 200) {
-                throw new IOException("Firebase recusou o voto (HTTP " + resp.statusCode() + "): " + resumo(resp.body()));
-            }
+            if (resp.statusCode() != 200) throw new IOException("Firebase recusou o voto (HTTP " + resp.statusCode() + "): " + resumo(resp.body()));
         }
     }
 
@@ -70,9 +67,7 @@ public class RepositorioFirebase implements RepositorioVotos {
         String token = null;
         do {
             String url = urlColecao() + "?pageSize=300" + parametroChave("&");
-            if (token != null) {
-                url += "&pageToken=" + URLEncoder.encode(token, StandardCharsets.UTF_8);
-            }
+            if (token != null) url += "&pageToken=" + URLEncoder.encode(token, StandardCharsets.UTF_8);
             HttpRequest req = HttpRequest.newBuilder(URI.create(url))
                     .timeout(Duration.ofSeconds(15))
                     .GET()
@@ -142,9 +137,7 @@ public class RepositorioFirebase implements RepositorioVotos {
     }
 
     private static String resumo(String corpo) {
-        if (corpo == null) {
-            return "";
-        }
+        if (corpo == null) return "";
         String s = corpo.replaceAll("\\s+", " ");
         return s.length() > 200 ? s.substring(0, 200) + "..." : s;
     }

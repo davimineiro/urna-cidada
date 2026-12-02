@@ -4,14 +4,11 @@ import java.util.List;
 
 /** Candidato a cargo majoritário. Diferente do proporcional, tem vice. */
 public class CandidatoMajoritario extends Candidato {
-
     private final String vice;
 
     public CandidatoMajoritario(String numero, String nome, Partido partido, CargoMajoritario cargo, String vice) {
         super(numero, nome, partido, cargo);
-        if (vice == null || vice.isBlank()) {
-            throw new IllegalArgumentException("Candidato " + numero + " a " + cargo.getNome() + " sem vice");
-        }
+        if (vice == null || vice.isBlank()) throw new IllegalArgumentException("Candidato " + numero + " a " + cargo.getNome() + " sem vice");
         this.vice = vice.trim();
     }
 

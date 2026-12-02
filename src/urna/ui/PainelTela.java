@@ -17,6 +17,7 @@ import urna.modelo.Candidato;
 /** A "tela de cristal líquido" da urna, desenhada à mão. */
 public class PainelTela extends JPanel {
 
+
     private static final Color FUNDO = new Color(0xF2F1EC);
     private static final Color TEXTO = new Color(0x1E1E1E);
     private static final Color CINZA = new Color(0x777777);
@@ -112,9 +113,7 @@ public class PainelTela extends JPanel {
             }
         }
 
-        if (candidato != null) {
-            desenharFoto(g2, w - 170, 30);
-        }
+        if (candidato != null) desenharFoto(g2, w - 170, 30);
 
         if (mostrarRodape) {
             int topo = h - 92;

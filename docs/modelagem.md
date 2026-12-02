@@ -1,10 +1,10 @@
 # Modelagem da Urna Cidadã
 
-Os diagramas estão em Mermaid. O GitHub desenha sozinho ao abrir este arquivo.
+Diagramas em Mermaid (o GitHub desenha sozinho quando abre o arquivo).
 
 ## Casos de uso
 
-Atores: **Eleitor** (o aluno da oficina) e **Mesário** (alguém do grupo).
+Atores: o eleitor, que é o aluno da oficina, e o mesário, que é alguém do grupo.
 
 | Caso de uso | Ator | Resumo |
 |---|---|---|
@@ -163,6 +163,5 @@ eleicoes                    (coleção)
             └── dataHora   : timestamp
 ```
 
-O documento do voto não tem nenhum dado do eleitor. Foi uma escolha de propósito,
-para mostrar na oficina que o voto é secreto: nem quem tem acesso ao banco consegue
-saber quem votou em quem.
+Não tem nenhum dado do eleitor no documento do voto, e isso foi de propósito: a ideia
+é mostrar na oficina que o voto é secreto, nem quem mexe no banco sabe quem votou em quem.
